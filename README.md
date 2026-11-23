@@ -103,11 +103,14 @@ app:
 
 # Database Configuration (MySQL)
 database:
-  host: 127.0.0.1
-  port: 3306
-  username: YOUR_DATABASE_USERNAME
-  password: YOUR_DATABASE_PASSWORD
-  name: family_budgeter
+  # If you want to use mysql, change this adapter value with msyql2
+  adapter: sqlite3
+
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    username: YOUR_DATABASE_USERNAME
+    password: YOUR_DATABASE_PASSWORD
 ```
 
 Replace the placeholder values with your actual configuration.
@@ -142,58 +145,86 @@ Alternatively, configure `RAILS_MASTER_KEY` directly in your production environm
 
 The encrypted credentials file (`config/credentials.yml.enc`) can safely be committed to the repository because it cannot be decrypted without the master key.
 
-### 4. Configure MySQL Database
+### 4. Configure Database
 
-Make sure MySQL is running and the database exists.
+Family Budgeter supports two database adapters:
 
-Create the database:
+- **SQLite** (default) — No additional configuration required.
+- **MySQL** (optional) — Requires MySQL credentials and the `mysql2` gem.
+
+#### Option A: Use SQLite (Default)
+
+SQLite is the default database, so no additional configuration is required.
+
+If you want to exclude the MySQL adapter and **avoid installing its dependencies**, run:
+
+```bash
+bundle config set --local without "mysql"
+bundle install
+```
+
+#### Option B: Use MySQL
+
+**1. Make sure MySQL is running and create the database:**
 
 ```sql
 CREATE DATABASE family_budgeter;
 ```
 
-Configure `config/database.yml` to read the connection settings from Rails Credentials.
+**2. Configure Rails Credentials**
 
-Example:
+Edit your credentials:
+
+```bash
+bin/rails credentials:edit
+```
+
+Add the following configuration:
 
 ```yaml
-default: &default
+database:
   adapter: mysql2
-  encoding: utf8mb4
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
-  host: <%= Rails.application.credentials.dig(:database, :host) %>
-  port: <%= Rails.application.credentials.dig(:database, :port) %>
-  username: <%= Rails.application.credentials.dig(:database, :username) %>
-  password: <%= Rails.application.credentials.dig(:database, :password) %>
 
-development:
-  <<: *default
-  database: <%= Rails.application.credentials.dig(:database, :name) %>
-
-test:
-  <<: *default
-  database: <%= "#{Rails.application.credentials.dig(:database, :name)}_test" %>
-
-production:
-  <<: *default
-  database: <%= Rails.application.credentials.dig(:database, :name) %>
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    username: YOUR_DATABASE_USERNAME
+    password: YOUR_DATABASE_PASSWORD
 ```
 
-Install the MySQL adapter if it is not already present in your Gemfile:
+**3. Install the MySQL adapter**
 
-```ruby
-gem "mysql2", "~> 0.5"
+If you previously excluded the MySQL group, remove that Bundler configuration:
+
+```bash
+bundle config unset --local without
 ```
 
-Then run:
+Then install the dependencies:
 
 ```bash
 bundle install
+```
+
+Your application is now configured to use MySQL.
+
+#### Switching Between SQLite and MySQL
+
+You can switch database adapters at any time by updating Rails Credentials.
+
+- To use SQLite, remove the MySQL database configuration or change `database.adapter` to `sqlite3`.
+- To use MySQL, set `database.adapter` to `mysql2` and configure the connection credentials.
+
+Make sure the corresponding database adapter gem is installed before switching.
+
+### 5. Create database and run migration
+
+```bash
 bin/rails db:create
 bin/rails db:migrate
 ```
 
-### 5. Start the Development Server
+### 6. Start the Development Server
 
 Run:
 
