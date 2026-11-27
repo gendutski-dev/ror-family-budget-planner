@@ -241,7 +241,6 @@ Send a test email:
 
 ```ruby
 ActionMailer::Base.mail(
-  from: Rails.application.credentials.dig(:smtp, :sender),
   to: "recipient@example.com",
   subject: "SMTP Test",
   body: "Hello from Rails!"

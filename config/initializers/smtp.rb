@@ -26,4 +26,7 @@ if smtp.present?
 
   Rails.application.config.action_mailer.delivery_method = :smtp
   Rails.application.config.action_mailer.smtp_settings   = smtp_settings
+  Rails.application.config.action_mailer.default_options = {
+    from: smtp[:sender]
+  }
 end
