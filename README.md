@@ -330,6 +330,7 @@ Make sure the corresponding database adapter gem is installed before switching.
 ```bash
 bin/rails db:create
 bin/rails db:migrate
+bin/rails db:seed
 ```
 
 ### 7. Start the Development Server
