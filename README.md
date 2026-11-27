@@ -111,6 +111,17 @@ database:
     port: 3306
     username: YOUR_DATABASE_USERNAME
     password: YOUR_DATABASE_PASSWORD
+
+# SMTP email configuration
+smtp:
+  address: smtp.gmail.com
+  port: 465
+  domain: gmail.com
+  username: YOUR_SMTP_USERNAME
+  password: YOUR_SMTP_PASSWORD
+  authentication: plain
+  encryption: ssl
+  sender: YOUR_SENDER_EMAIL_ADDRESS
 ```
 
 Replace the placeholder values with your actual configuration.
@@ -145,7 +156,105 @@ Alternatively, configure `RAILS_MASTER_KEY` directly in your production environm
 
 The encrypted credentials file (`config/credentials.yml.enc`) can safely be committed to the repository because it cannot be decrypted without the master key.
 
-### 4. Configure Database
+### 4. SMTP Email Configuration
+
+This application uses **Rails Action Mailer** with configurable SMTP settings. SMTP credentials are stored securely using Rails Encrypted Credentials, while the SMTP configuration is centralized in `config/initializers/smtp.rb`.
+
+#### Step A: Configure SMTP Credentials
+
+Open Rails credentials:
+
+```bash
+EDITOR="code --wait" bin/rails credentials:edit
+```
+
+Add the following configuration:
+
+```yaml
+smtp:
+  address: smtp.gmail.com
+  port: 465
+  domain: gmail.com
+  username: your-email@gmail.com
+  password: your-app-password
+  authentication: plain
+  encryption: ssl
+  sender: your-email@gmail.com
+```
+
+**Configuration options:**
+
+| Key              | Description                                                  |
+| ---------------- | ------------------------------------------------------------ |
+| `address`        | SMTP server hostname                                         |
+| `port`           | SMTP server port                                             |
+| `domain`         | SMTP HELO/EHLO domain                                        |
+| `username`       | SMTP authentication username                                 |
+| `password`       | SMTP authentication password                                 |
+| `authentication` | SMTP authentication method (`plain`, `login`, or `cram_md5`) |
+| `encryption`     | Connection encryption (`ssl`, `starttls`)                    |
+| `sender`         | Default sender email address                                 |
+
+For Gmail, use a Google App Password instead of your regular Google account password. App Passwords require 2-Step Verification.
+
+Reference: https://myaccount.google.com/apppasswords
+
+#### Step B: SMTP Provider Examples
+
+**Gmail (SSL / Port 465)**
+
+```yaml
+smtp:
+  address: smtp.gmail.com
+  port: 465
+  domain: gmail.com
+  username: your-email@gmail.com
+  password: your-app-password
+  authentication: plain
+  encryption: ssl
+  sender: your-email@gmail.com
+```
+
+**Custom SMTP (STARTTLS / Port 587)**
+
+```yaml
+smtp:
+  address: smtp.example.com
+  port: 587
+  domain: example.com
+  username: your-email@example.com
+  password: your-smtp-password
+  authentication: plain
+  encryption: starttls
+  sender: your-email@example.com
+```
+
+#### Step C: Test Email Delivery
+
+Start the Rails console:
+
+```bash
+bin/rails console
+```
+
+Send a test email:
+
+```ruby
+ActionMailer::Base.mail(
+  from: Rails.application.credentials.dig(:smtp, :sender),
+  to: "recipient@example.com",
+  subject: "SMTP Test",
+  body: "Hello from Rails!"
+).deliver_now
+```
+
+If the SMTP configuration is correct, Rails should report successful mail delivery.
+
+For additional information, see the official Rails documentation:
+
+https://guides.rubyonrails.org/action_mailer_basics.html
+
+### 5. Configure Database
 
 Family Budgeter supports two database adapters:
 
@@ -217,14 +326,14 @@ You can switch database adapters at any time by updating Rails Credentials.
 
 Make sure the corresponding database adapter gem is installed before switching.
 
-### 5. Create database and run migration
+### 6. Create database and run migration
 
 ```bash
 bin/rails db:create
 bin/rails db:migrate
 ```
 
-### 6. Start the Development Server
+### 7. Start the Development Server
 
 Run:
 
