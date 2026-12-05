@@ -1,0 +1,26 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+income:
+  parent: null
+  name: "Income"
+  category_type: :income
+
+salary:
+  parent: income
+  name: "Salary"
+  category_type: :income
+
+expense:
+  parent: null
+  name: "Expense"
+  category_type: :expense
+
+entertainment:
+  parent: expense
+  name: "Entertainment"
+  category_type: :expense
+
+groceries:
+  parent: expense
+  name: "Groceries"
+  category_type: :expense
