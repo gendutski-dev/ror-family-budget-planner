@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_05_155356) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_05_161235) do
   create_table "categories", force: :cascade do |t|
     t.integer "parent_id"
     t.string "name", limit: 100, null: false
@@ -20,6 +20,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_05_155356) do
     t.datetime "updated_at", null: false
     t.index ["category_type", "name"], name: "index_categories_on_category_type_and_name", unique: true
     t.index ["parent_id"], name: "index_categories_on_parent_id"
+  end
+
+  create_table "items", force: :cascade do |t|
+    t.string "name", limit: 100, null: false
+    t.integer "num_of_transaction", default: 0, null: false
+    t.integer "total_quantity", default: 0, null: false
+    t.decimal "min_price", precision: 10, scale: 2
+    t.decimal "max_price", precision: 10, scale: 2
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_items_on_name", unique: true
   end
 
   create_table "sessions", force: :cascade do |t|
