@@ -1,4 +1,4 @@
-# Family Budgeter
+# Family Budget Planner
 
 ![Logo](public/logo.png)
 
@@ -255,7 +255,7 @@ https://guides.rubyonrails.org/action_mailer_basics.html
 
 ### 5. Configure Database
 
-Family Budgeter supports two database adapters:
+Family Budget Planner supports two database adapters:
 
 - **SQLite** (default) — No additional configuration required.
 - **MySQL** (optional) — Requires MySQL credentials and the `mysql2` gem.
