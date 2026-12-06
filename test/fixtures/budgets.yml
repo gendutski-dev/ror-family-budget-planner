@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+last_month:
+  category: groceries
+  amount: 1500000
+  month: <%= -1.month.from_now.month %>
+  year: <%= Date.current.year %>
+
+next_month_groceries_budget:
+  category: groceries
+  amount: 1500000
+  month: <%= 1.month.from_now.month %>
+  year: <%= Date.current.year %>
+
+next_month_entertainment_budget:
+  category: entertainment
+  amount: 800000
+  month: <%= 1.month.from_now.month %>
+  year: <%= Date.current.year %>

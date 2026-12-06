@@ -10,7 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_05_161235) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_054945) do
+  create_table "budgets", force: :cascade do |t|
+    t.integer "category_id", null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.integer "month", limit: 1, null: false
+    t.integer "year", limit: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id", "month", "year"], name: "index_budgets_on_category_id_and_month_and_year", unique: true
+    t.index ["category_id"], name: "index_budgets_on_category_id"
+  end
+
   create_table "categories", force: :cascade do |t|
     t.integer "parent_id"
     t.string "name", limit: 100, null: false
@@ -51,6 +62,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_05_161235) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "budgets", "categories"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "sessions", "users"
 end
