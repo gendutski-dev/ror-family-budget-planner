@@ -10,7 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_105340) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_135604) do
+  create_table "ai_advices", force: :cascade do |t|
+    t.integer "month", limit: 1, null: false
+    t.integer "year", limit: 2, null: false
+    t.text "prompt"
+    t.text "custom_prompt"
+    t.text "advice", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["year", "month"], name: "index_ai_advices_on_year_and_month"
+  end
+
   create_table "budget_adjustments", force: :cascade do |t|
     t.integer "source_budget_id", null: false
     t.integer "destination_budget_id", null: false
