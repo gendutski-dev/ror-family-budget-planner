@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_104758) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_105340) do
   create_table "budget_adjustments", force: :cascade do |t|
     t.integer "source_budget_id", null: false
     t.integer "destination_budget_id", null: false
@@ -66,6 +66,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104758) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "transaction_details", force: :cascade do |t|
+    t.integer "transaction_id", null: false
+    t.integer "item_id"
+    t.string "name", limit: 100, null: false
+    t.integer "quantity", default: 0, null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.decimal "total_amount", precision: 10, scale: 2, null: false
+    t.integer "status", limit: 1, default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["item_id"], name: "index_transaction_details_on_item_id"
+    t.index ["transaction_id"], name: "index_transaction_details_on_transaction_id"
+  end
+
   create_table "transactions", force: :cascade do |t|
     t.integer "category_id", null: false
     t.decimal "total_amount", precision: 10, scale: 2, null: false
@@ -91,5 +105,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_104758) do
   add_foreign_key "budgets", "categories"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "sessions", "users"
+  add_foreign_key "transaction_details", "items"
+  add_foreign_key "transaction_details", "transactions"
   add_foreign_key "transactions", "categories"
 end
