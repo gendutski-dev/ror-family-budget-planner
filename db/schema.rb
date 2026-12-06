@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_101611) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_104758) do
   create_table "budget_adjustments", force: :cascade do |t|
     t.integer "source_budget_id", null: false
     t.integer "destination_budget_id", null: false
@@ -66,6 +66,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_101611) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "transactions", force: :cascade do |t|
+    t.integer "category_id", null: false
+    t.decimal "total_amount", precision: 10, scale: 2, null: false
+    t.date "transaction_dt", null: false
+    t.boolean "is_draft", default: true, null: false
+    t.integer "input_type", limit: 1
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_transactions_on_category_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "name", limit: 100
@@ -80,4 +91,5 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_101611) do
   add_foreign_key "budgets", "categories"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "sessions", "users"
+  add_foreign_key "transactions", "categories"
 end

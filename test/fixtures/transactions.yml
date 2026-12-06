@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+income:
+  category: income
+  total_amount: 20000000
+  transaction_dt: 2026-10-14
+  is_draft: false
+  input_type: :manual
+
+expense:
+  category: expense
+  total_amount: 100000
+  transaction_dt: 2026-10-14
+  is_draft: false
+  input_type: :scan
