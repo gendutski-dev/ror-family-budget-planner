@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_054945) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_06_101611) do
+  create_table "budget_adjustments", force: :cascade do |t|
+    t.integer "source_budget_id", null: false
+    t.integer "destination_budget_id", null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.string "reason", null: false
+    t.text "note"
+    t.datetime "adjusted_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["destination_budget_id"], name: "index_budget_adjustments_on_destination_budget_id"
+    t.index ["source_budget_id"], name: "index_budget_adjustments_on_source_budget_id"
+  end
+
   create_table "budgets", force: :cascade do |t|
     t.integer "category_id", null: false
     t.decimal "amount", precision: 10, scale: 2, null: false
@@ -62,6 +75,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_054945) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "budget_adjustments", "budgets", column: "destination_budget_id"
+  add_foreign_key "budget_adjustments", "budgets", column: "source_budget_id"
   add_foreign_key "budgets", "categories"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "sessions", "users"

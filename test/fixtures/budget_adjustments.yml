@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+food_to_entertainment:
+  source_budget: entertainment_budget_adjustment
+  destination_budget: groceries_budget_adjustment
+  amount: 400000.00
+  reason: "Essential spending increase"
+  note: "Increased daily grocery expenses"
+  adjusted_at: 2026-10-25 10:00:00

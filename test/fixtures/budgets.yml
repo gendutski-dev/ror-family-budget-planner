@@ -17,3 +17,15 @@ next_month_entertainment_budget:
   amount: 800000
   month: <%= 1.month.from_now.month %>
   year: <%= Date.current.year %>
+
+groceries_budget_adjustment:
+  category: groceries_adjustment
+  amount: 1500000
+  month: <%= Date.current.month %>
+  year: <%= Date.current.year %>
+
+entertainment_budget_adjustment:
+  category: entertainment_adjustment
+  amount: 800000
+  month: <%= Date.current.month %>
+  year: <%= Date.current.year %>

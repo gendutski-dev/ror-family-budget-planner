@@ -24,3 +24,13 @@ groceries:
   parent: expense
   name: "Groceries"
   category_type: :expense
+
+groceries_adjustment:
+  parent: expense
+  name: "Groceries Adjustment"
+  category_type: :expense
+
+entertainment_adjustment:
+  parent: expense
+  name: "Entertainment Adjustment"
+  category_type: :expense

@@ -1,5 +1,16 @@
 class Budget < ApplicationRecord
   belongs_to :category
+  has_many :outgoing_adjustments,
+    class_name:  "BudgetAdjustment",
+    foreign_key: :source_budget_id,
+    inverse_of:  :source_budget,
+    dependent:   :restrict_with_error
+
+  has_many :incoming_adjustments,
+    class_name:  "BudgetAdjustment",
+    foreign_key: :destination_budget_id,
+    inverse_of:  :destination_budget,
+    dependent:   :restrict_with_error
 
   MIN_PREVIOUS_PERIOD = (-6.months).freeze
   MAX_NEXT_PERIOD     = (5.years).freeze
