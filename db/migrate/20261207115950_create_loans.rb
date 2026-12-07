@@ -11,6 +11,6 @@ class CreateLoans < ActiveRecord::Migration[8.0]
 
       t.timestamps
     end
-    add_index :loans, [ :status, :borrowed_at, :due_date ]
+    add_index :loans, [ :loan_type, :status, :borrowed_at, :due_date ]
   end
 end

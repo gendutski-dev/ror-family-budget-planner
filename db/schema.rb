@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_07_162914) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_172529) do
   create_table "ai_advices", force: :cascade do |t|
     t.integer "month", limit: 1, null: false
     t.integer "year", limit: 2, null: false
@@ -53,6 +53,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_162914) do
     t.decimal "initial_budget", default: "0.0", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "initial_balance", precision: 10, scale: 2, default: "0.0", null: false
     t.index ["category_type", "name"], name: "index_categories_on_category_type_and_name", unique: true
     t.index ["parent_id"], name: "index_categories_on_parent_id"
   end
@@ -78,7 +79,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_162914) do
     t.text "note"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["status", "borrowed_at", "due_date"], name: "index_loans_on_status_and_borrowed_at_and_due_date"
+    t.index ["loan_type", "status", "borrowed_at", "due_date"], name: "idx_on_loan_type_status_borrowed_at_due_date_5f226a1907"
   end
 
   create_table "sessions", force: :cascade do |t|

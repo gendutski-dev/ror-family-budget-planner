@@ -1,0 +1,146 @@
+Table users {
+    id bigint [pk, increment]
+    email varchar(255) [unique, not null]
+    name varchar(100) [not null]
+    password varchar(255) [not null]
+    created_at timestamp [null]
+    updated_at timestamp [null]
+}
+
+Table categories {
+    id bigint [pk, increment]
+    parent_id bigint [ref: > categories.id]
+    name varchar(100) [not null]
+    category_type enum('income', 'expense', 'saving') [not null]
+    initial_budget decimal(10, 2) [not null, default: 0]
+    initial_balance decimal(10, 2) [not null, default: 0]
+    created_at timestamp [null]
+    updated_at timestamp [null]
+
+    indexes {
+        (name, category_type) [unique]
+    }
+
+}
+
+Table items {
+    id bigint [pk, increment]
+    name varchar(100) [not null]
+
+    num_of_transaction int [not null, default: 0]
+    total_quantity int [not null, default: 0]
+    min_price decimal(10, 2) [null]
+    max_price decimal(10, 2) [null]
+
+    created_at timestamp [null]
+    updated_at timestamp [null]
+
+    indexes {
+        name [unique]
+    }
+
+}
+
+Table budgets {
+    id bigint [pk, increment]
+    category_id bigint [ref: > categories.id]
+    amount decimal(10, 2) [not null]
+    month tinyint [not null]
+    year smallint [not null]
+    created_at timestamp [null]
+    updated_at timestamp [null]
+
+    indexes {
+        (category_id, month, year) [unique]
+    }
+
+}
+
+Table budget_adjustments {
+    id bigint [pk, increment]
+    source_budget_id bigint [not null, ref: > budgets.id]
+    destination_budget_id bigint [not null, ref: > budgets.id]
+    amount decimal(10, 2) [not null]
+    reason varchar [not null]
+    note text
+    adjusted_at timestamp [not null]
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table transactions {
+    id bigint [pk, increment]
+    category_id bigint [null, ref: > categories.id]
+    loan_id bigint [null, ref: > loans.id]
+    related_transaction_id bigint [null, ref: > transactions.id]
+
+    transaction_type int [not null, note: '0=income, 1=expense, 2=saving_contribution, 3=saving_withdrawal, 4=loan_disbursement, 5=loan_principal_payment']
+
+    total_amount decimal(10, 2) [not null]
+    transaction_dt date [not null]
+    is_draft bool [not null, default: true]
+    input_type enum('manual', 'scan') [null]
+
+    created_at timestamp [null]
+    updated_at timestamp [null]
+
+    indexes {
+        category_id
+        loan_id
+        related_transaction_id
+        transaction_type
+    }
+
+}
+
+Table transaction_details {
+    id bigint [pk, increment]
+    transaction_id bigint [ref: > transactions.id]
+    item_id bigint [null, ref: > items.id]
+    name varchar(100) [not null]
+    quantity int [not null, default: 0]
+    amount decimal(10, 2) [not null]
+    total_amount decimal(10, 2) [not null]
+    status enum('pending', 'saved') [default: 'pending', note: 'if saved, item_id must not null']
+
+    created_at timestamp [null]
+    updated_at timestamp [null]
+}
+
+Table ai_advices {
+    id bigint [pk, increment]
+    year int [not null]
+    month int [not null]
+    prompt text [null]
+    custom_prompt text [null]
+    advice text [not null]
+
+    created_at timestamp [null]
+    updated_at timestamp [null]
+
+    indexes {
+        (year, month)
+    }
+
+}
+
+Table loans {
+    id bigint [pk, increment]
+    lender_name varchar(150) [not null]
+    loan_type int [not null, note: '0=personal, 1=bank, 2=other']
+    borrowed_at date [not null]
+    due_date date [null]
+    status int [not null, default: 0, note: '0=active, 1=cancelled']
+    note text [null]
+
+    created_at timestamp [not null]
+    updated_at timestamp [not null]
+
+    indexes {
+        loan_type
+        status
+        borrowed_at
+        due_date
+    }
+
+}
