@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  lender_name: Mr. X
+  loan_type: :personal
+  principal_amount: 1000000
+  borrowed_at: <%= Date.current %>
+  due_date: <%= 1.month.from_now %>
+  status: :active

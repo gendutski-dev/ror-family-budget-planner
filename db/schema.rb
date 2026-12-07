@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_06_135604) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_115950) do
   create_table "ai_advices", force: :cascade do |t|
     t.integer "month", limit: 1, null: false
     t.integer "year", limit: 2, null: false
@@ -66,6 +66,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_06_135604) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_items_on_name", unique: true
+  end
+
+  create_table "loans", force: :cascade do |t|
+    t.string "lender_name", limit: 150, null: false
+    t.integer "loan_type", limit: 1, null: false
+    t.decimal "principal_amount", precision: 10, scale: 2, null: false
+    t.date "borrowed_at", null: false
+    t.date "due_date"
+    t.integer "status", limit: 1, null: false
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status", "borrowed_at", "due_date"], name: "index_loans_on_status_and_borrowed_at_and_due_date"
   end
 
   create_table "sessions", force: :cascade do |t|
