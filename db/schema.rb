@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_07_115950) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_07_162914) do
   create_table "ai_advices", force: :cascade do |t|
     t.integer "month", limit: 1, null: false
     t.integer "year", limit: 2, null: false
@@ -105,14 +105,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_115950) do
   end
 
   create_table "transactions", force: :cascade do |t|
-    t.integer "category_id", null: false
+    t.integer "category_id"
     t.decimal "total_amount", precision: 10, scale: 2, null: false
     t.date "transaction_dt", null: false
     t.boolean "is_draft", default: true, null: false
     t.integer "input_type", limit: 1
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "loan_id"
+    t.integer "related_transaction_id"
+    t.integer "transaction_type", default: 0, null: false
     t.index ["category_id"], name: "index_transactions_on_category_id"
+    t.index ["loan_id"], name: "index_transactions_on_loan_id"
+    t.index ["related_transaction_id"], name: "index_transactions_on_related_transaction_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -132,4 +137,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_07_115950) do
   add_foreign_key "transaction_details", "items"
   add_foreign_key "transaction_details", "transactions"
   add_foreign_key "transactions", "categories"
+  add_foreign_key "transactions", "loans"
+  add_foreign_key "transactions", "transactions", column: "related_transaction_id"
 end

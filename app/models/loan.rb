@@ -1,4 +1,6 @@
 class Loan < ApplicationRecord
+  has_many :transactions, dependent: :nullify
+
   enum :loan_type, {
     personal: 0,
     bank:     1,

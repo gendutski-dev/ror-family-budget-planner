@@ -6,6 +6,7 @@ income:
   transaction_dt: 2026-10-14
   is_draft: false
   input_type: :manual
+  transaction_type: :income
 
 expense:
   category: expense
@@ -13,3 +14,12 @@ expense:
   transaction_dt: 2026-10-14
   is_draft: false
   input_type: :scan
+  transaction_type: :expense
+
+loan:
+  loan: :one
+  total_amount: 1000000
+  transaction_dt: <%= Date.current %>
+  is_draft: false
+  input_type: :manual
+  transaction_type: :loan_disbursement
